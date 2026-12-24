@@ -5,11 +5,11 @@
   <rect width="1500" height="980" rx="48" fill="url(#bg)"/>
   <circle cx="1240" cy="160" r="175" fill="#dce8d6" opacity=".5"/><circle cx="160" cy="800" r="175" fill="#e5ead7" opacity=".55"/>
   <g filter="url(#shadow)">
-    <image href="blue-tea-product-current.jpg" x="105" y="65" width="390" height="390" preserveAspectRatio="xMidYMid slice"/>
-    <image href="moringa-powder.jpg" x="555" y="65" width="390" height="390" preserveAspectRatio="xMidYMid slice"/>
-    <image href="guava-chips.jpg" x="1005" y="65" width="390" height="390" preserveAspectRatio="xMidYMid slice"/>
-    <image href="pomegranate-seeds.jpg" x="105" y="525" width="390" height="390" preserveAspectRatio="xMidYMid slice"/>
-    <image href="garlic-chips-product-v3.jpg" x="555" y="525" width="390" height="390" preserveAspectRatio="xMidYMid slice"/>
-    <image href="beetroot-powder-product-v3.jpg" x="1005" y="525" width="390" height="390" preserveAspectRatio="xMidYMid slice"/>
+    <image href="blue-tea-product-current.jpg?v=2" x="105" y="65" width="390" height="390" preserveAspectRatio="xMidYMid slice"/>
+    <image href="moringa-powder.jpg?v=2" x="555" y="65" width="390" height="390" preserveAspectRatio="xMidYMid slice"/>
+    <image href="guava-chips.jpg?v=2" x="1005" y="65" width="390" height="390" preserveAspectRatio="xMidYMid slice"/>
+    <image href="pomegranate-seeds.jpg?v=2" x="105" y="525" width="390" height="390" preserveAspectRatio="xMidYMid slice"/>
+    <image href="garlic-chips-product-v3.jpg?v=2" x="555" y="525" width="390" height="390" preserveAspectRatio="xMidYMid slice"/>
+    <image href="beetroot-powder-product-v3.jpg?v=2" x="1005" y="525" width="390" height="390" preserveAspectRatio="xMidYMid slice"/>
   </g>
 </svg>

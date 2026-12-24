@@ -2,7 +2,7 @@
 window.SEEDLYS_PRODUCTS = [
   {
     id: "1", slug: "garlic-chips", name: "Garlic Chips", category: "snacks", categoryLabel: "SAVOURY · PANTRY",
-    price: null, sizes: ["25 g", "50 g", "100 g"], image: "images/garlic-chips-product-v3.jpg",
+    price: null, sizes: ["25 g", "50 g", "100 g"], image: "images/garlic-chips-product-v3.jpg?v=2",
     imageAlt: "Seedlys Naturals golden Garlic Chips pouch with garlic cloves and crispy slices",
     description: "Crispy, savoury garlic slices for snacking and adding crunch to everyday meals.",
     detail: "A simple pantry snack made from dehydrated garlic, with a crisp texture and familiar savoury flavour.",
@@ -12,7 +12,7 @@ window.SEEDLYS_PRODUCTS = [
   },
   {
     id: "2", slug: "blue-tea", name: "Blue Tea", category: "tea", categoryLabel: "TEA · SLOW MOMENTS",
-    price: null, sizes: ["25 g", "50 g", "100 g"], image: "images/blue-tea-product-current.jpg",
+    price: null, sizes: ["25 g", "50 g", "100 g"], image: "images/blue-tea-product-current.jpg?v=2",
     imageAlt: "Seedlys Naturals Blue Tea jar beside a vivid blue cup and butterfly pea flowers",
     description: "A vivid blue butterfly pea blend with warming spice notes, enjoyed hot or cold.",
     detail: "A crushed blend of butterfly pea flower and familiar spices. Brew a colourful cup for a refreshing pause in your day.",
@@ -22,7 +22,7 @@ window.SEEDLYS_PRODUCTS = [
   },
   {
     id: "3", slug: "beetroot-powder", name: "Beetroot Powder", category: "powders", categoryLabel: "POWDER · PANTRY STAPLE",
-    price: null, sizes: ["25 g", "50 g", "100 g"], image: "images/beetroot-powder-product-v3.jpg",
+    price: null, sizes: ["25 g", "50 g", "100 g"], image: "images/beetroot-powder-product-v3.jpg?v=2",
     imageAlt: "Seedlys Naturals Beetroot Powder pouch with beetroot and vibrant powder",
     description: "A bright, earthy beetroot powder that is easy to mix into everyday recipes.",
     detail: "Made from dehydrated beetroot in a convenient crushed powder format for drinks and kitchen recipes.",
@@ -32,7 +32,7 @@ window.SEEDLYS_PRODUCTS = [
   },
   {
     id: "4", slug: "moringa-powder", name: "Moringa Powder", category: "powders", categoryLabel: "POWDER · EVERYDAY BLEND",
-    price: null, sizes: ["25 g", "50 g", "100 g"], image: "images/moringa-powder.jpg",
+    price: null, sizes: ["25 g", "50 g", "100 g"], image: "images/moringa-powder.jpg?v=2",
     imageAlt: "Seedlys Naturals Moringa Powder pouch with green moringa powder and leaves",
     description: "A straightforward green powder made from dehydrated moringa leaves.",
     detail: "A versatile pantry ingredient that can be mixed into drinks and everyday recipes.",
@@ -42,7 +42,7 @@ window.SEEDLYS_PRODUCTS = [
   },
   {
     id: "5", slug: "guava-chips", name: "Guava Chips", category: "snacks", categoryLabel: "FRUIT · CRUNCHY SNACK",
-    price: null, sizes: ["25 g", "50 g", "100 g"], image: "images/guava-chips.jpg",
+    price: null, sizes: ["25 g", "50 g", "100 g"], image: "images/guava-chips.jpg?v=2",
     imageAlt: "Seedlys Naturals Guava Chips pouch with crispy guava slices and fresh guava",
     description: "Crispy dehydrated guava slices with a naturally fruity taste.",
     detail: "Made from sliced guava and dehydrated for a crunchy snack or an easy addition to breakfast.",
@@ -52,7 +52,7 @@ window.SEEDLYS_PRODUCTS = [
   },
   {
     id: "6", slug: "pomegranate-seeds", name: "Pomegranate Seeds", category: "snacks", categoryLabel: "FRUIT · PANTRY SNACK",
-    price: null, sizes: ["25 g", "50 g", "100 g"], image: "images/pomegranate-seeds.jpg",
+    price: null, sizes: ["25 g", "50 g", "100 g"], image: "images/pomegranate-seeds.jpg?v=2",
     imageAlt: "Seedlys Naturals Pomegranate Seeds pouch with dried pomegranate seeds and fresh fruit",
     description: "Naturally tangy dehydrated pomegranate seeds for snacking and adding to meals.",
     detail: "A bright, chewy pantry snack that brings a fruity note to both savoury and everyday dishes.",

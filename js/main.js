@@ -1,4 +1,4 @@
-/* Shared behaviour for the Seedlys Natural static website. */
+/* Shared behaviour for the Seedlys Naturals static website. */
 (() => {
   "use strict";
 
@@ -17,7 +17,7 @@
       const value = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
       if (!Array.isArray(value)) return [];
       return value.filter((item) => products.some((product) => product.id === String(item.id)) && Number.isInteger(item.quantity) && item.quantity > 0)
-        .map((item) => ({ id: String(item.id), quantity: item.quantity }));
+        .map((item) => { const product = products.find((entry) => entry.id === String(item.id)); return { id: String(item.id), size: product.sizes.includes(item.size) ? item.size : product.sizes[0], quantity: item.quantity }; });
     } catch {
       return [];
     }
@@ -50,8 +50,8 @@
         <img src="${product.image}" alt="${product.imageAlt}" loading="lazy" />
         <span class="image-arrow" aria-hidden="true">↗</span>
       </a>
-      <div class="product-card-copy"><div class="product-name-row"><div><p class="eyebrow-small">SEEDLYS NATURAL</p><h3><a href="product.html?id=${encodeURIComponent(product.id)}">${product.name}</a></h3></div><button class="add-button" type="button" data-add-to-cart="${product.id}" aria-label="Add ${product.name} to cart">+</button></div>
-        <p class="product-summary">${product.description}</p><div class="product-card-foot"><span class="product-price">${formatPrice(product.price)}</span><a class="product-view" href="product.html?id=${encodeURIComponent(product.id)}">Details <span aria-hidden="true">→</span></a></div></div>
+      <div class="product-card-copy"><div class="product-name-row"><div><p class="eyebrow-small">SEEDLYS NATURALS</p><h3><a href="product.html?id=${encodeURIComponent(product.id)}">${product.name}</a></h3></div></div>
+        <p class="product-summary">${product.description}</p><div class="card-order-controls"><label>Pack size<select aria-label="Pack size for ${product.name}" data-size-for="${product.id}">${product.sizes.map((size) => `<option>${size}</option>`).join("")}</select></label><label>Packs<input type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Number of packs of ${product.name}" data-quantity-for="${product.id}" /></label></div><div class="product-card-foot"><button class="button button-primary card-enquire" type="button" data-add-to-cart="${product.id}">Add selection <span aria-hidden="true">↗</span></button><a class="product-view" href="product.html?id=${encodeURIComponent(product.id)}">Details <span aria-hidden="true">→</span></a></div></div>
     </article>`;
   }
 
@@ -59,32 +59,31 @@
     document.querySelectorAll("[data-product-grid]").forEach((grid) => {
       const kind = grid.dataset.productGrid;
       let list = [...products];
-      if (kind === "featured" && list.length > 3) list = list.slice(0, 3);
-      if (kind === "related") list = list.filter((item) => item.id !== new URLSearchParams(location.search).get("id")).slice(0, 2);
+      if (kind === "related") list = list.filter((item) => item.id !== new URLSearchParams(location.search).get("id")).slice(0, 3);
       grid.innerHTML = list.map((product, index) => productCard(product, index)).join("");
     });
   }
 
-  function addToCart(id) {
+  function addToCart(id, size, quantity = 1) {
     const product = products.find((item) => item.id === String(id));
     if (!product) return;
-    const current = cart.find((item) => item.id === product.id);
-    if (current) current.quantity += 1;
-    else cart.push({ id: product.id, quantity: 1 });
+    const current = cart.find((item) => item.id === product.id && item.size === size);
+    if (current) current.quantity += quantity;
+    else cart.push({ id: product.id, size, quantity });
     writeCart();
-    showToast(`${product.name} added to your cart`);
+    showToast(`${product.name} selection added`);
   }
 
-  function changeQuantity(id, delta) {
-    const item = cart.find((entry) => entry.id === String(id));
+  function changeQuantity(id, delta, size) {
+    const item = cart.find((entry) => entry.id === String(id) && entry.size === size);
     if (!item) return;
     item.quantity += delta;
-    if (item.quantity < 1) cart = cart.filter((entry) => entry.id !== item.id);
+    if (item.quantity < 1) cart = cart.filter((entry) => !(entry.id === item.id && entry.size === item.size));
     writeCart();
   }
 
-  function removeFromCart(id) {
-    cart = cart.filter((item) => item.id !== String(id));
+  function removeFromCart(id, size) {
+    cart = cart.filter((item) => !(item.id === String(id) && item.size === size));
     writeCart();
   }
 
@@ -103,9 +102,9 @@
     } else {
       list.innerHTML = entries.map(({ item, product }) => `<article class="cart-item">
         <a class="cart-item-image" href="product.html?id=${encodeURIComponent(product.id)}"><img src="${product.image}" alt="${product.imageAlt}" /></a>
-        <div class="cart-item-info"><p class="eyebrow-small">${product.categoryLabel}</p><h3><a href="product.html?id=${encodeURIComponent(product.id)}">${product.name}</a></h3><span class="cart-item-price">${formatPrice(product.price)}</span>
-          <div class="quantity-control" aria-label="Quantity for ${product.name}"><button type="button" data-cart-change="-1" data-id="${product.id}" aria-label="Remove one ${product.name}">−</button><span>${item.quantity}</span><button type="button" data-cart-change="1" data-id="${product.id}" aria-label="Add one ${product.name}">+</button></div>
-        </div><div class="cart-item-end"><strong>${typeof product.price === "number" ? money.format(product.price * item.quantity) : "₹ —"}</strong><button class="remove-link" type="button" data-cart-remove="${product.id}">Remove</button></div>
+        <div class="cart-item-info"><p class="eyebrow-small">${product.categoryLabel}</p><h3><a href="product.html?id=${encodeURIComponent(product.id)}">${product.name}</a></h3><span class="cart-item-price">Pack size: ${item.size}</span>
+          <div class="quantity-control" aria-label="Quantity for ${product.name}, ${item.size}"><button type="button" data-cart-change="-1" data-id="${product.id}" data-size="${item.size}" aria-label="Remove one ${product.name}, ${item.size}">−</button><span>${item.quantity}</span><button type="button" data-cart-change="1" data-id="${product.id}" data-size="${item.size}" aria-label="Add one ${product.name}, ${item.size}">+</button></div>
+        </div><div class="cart-item-end"><strong>WhatsApp price</strong><button class="remove-link" type="button" data-cart-remove="${product.id}" data-size="${item.size}">Remove</button></div>
       </article>`).join("");
     }
 
@@ -114,9 +113,9 @@
     const itemCountNode = document.querySelector("[data-cart-item-count]");
     const priceNote = document.querySelector("[data-price-note]");
     const checkoutButton = document.querySelector("[data-checkout-button]");
-    if (totalNode) totalNode.textContent = total === null ? "₹ Price on request" : money.format(total);
+    if (totalNode) totalNode.textContent = "Price confirmed on WhatsApp";
     if (itemCountNode) itemCountNode.textContent = itemCount();
-    if (priceNote) priceNote.textContent = total === null ? "We’ll confirm the current price and final total with you on WhatsApp." : "Delivery charges, if any, will be confirmed on WhatsApp.";
+    if (priceNote) priceNote.textContent = "We’ll confirm current prices, delivery and payment with you on WhatsApp.";
     if (checkoutButton) checkoutButton.disabled = entries.length === 0;
   }
 
@@ -127,19 +126,19 @@
     const product = products.find((item) => item.id === requestedId || item.slug === requestedId);
     if (!product) {
       panel.innerHTML = `<div class="not-found"><p class="eyebrow">PRODUCT NOT FOUND</p><h1>Let’s find you something.</h1><p>This product link may have changed. Explore the full collection instead.</p><a class="button button-primary" href="shop.html">Visit the shop <span aria-hidden="true">↗</span></a></div>`;
-      document.title = "Product not found | Seedlys Natural";
+      document.title = "Product not found | Seedlys Naturals";
       return;
     }
-    document.title = `${product.name} | Seedlys Natural`;
+    document.title = `${product.name} | Seedlys Naturals`;
     const description = document.querySelector('meta[name="description"]');
     const ogTitle = document.querySelector('meta[property="og:title"]');
     const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (description) description.content = `${product.name} from Seedlys Natural. ${product.description} Ask us about current prices on WhatsApp.`;
-    if (ogTitle) ogTitle.content = `${product.name} | Seedlys Natural`;
+    if (description) description.content = `${product.name} from Seedlys Naturals. ${product.description} Ask us about current prices on WhatsApp.`;
+    if (ogTitle) ogTitle.content = `${product.name} | Seedlys Naturals`;
     if (ogDescription) ogDescription.content = product.description;
     const crumb = document.querySelector("[data-product-breadcrumb]");
     if (crumb) crumb.textContent = product.name;
-    panel.innerHTML = `<div class="detail-image"><span class="product-category">${product.categoryLabel}</span><img src="${product.image}" alt="${product.imageAlt}" /></div><div class="detail-copy"><p class="eyebrow"><span></span> SEEDLYS NATURAL</p><h1>${product.name}</h1><p class="detail-lead">${product.description}</p><p class="detail-description">${product.detail}</p><div class="detail-price">${formatPrice(product.price)}<small>Pack sizes and availability confirmed on WhatsApp</small></div><button class="button button-primary detail-add" type="button" data-add-to-cart="${product.id}">Add to cart <span aria-hidden="true">+</span></button><a class="detail-whatsapp" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello Seedlys Natural! I’d like to ask about ${product.name}. Please share the current price and pack size.`)}" target="_blank" rel="noreferrer">Ask about this product on WhatsApp <span aria-hidden="true">↗</span></a><div class="detail-divider"></div><h2>Ideas for enjoying it</h2><ul class="idea-list">${product.ideas.map((idea) => `<li><span aria-hidden="true">✳</span>${idea}</li>`).join("")}</ul><p class="detail-note">Please message us for ingredient and product information before ordering.</p></div>`;
+    panel.innerHTML = `<div class="detail-image"><img src="${product.image}" alt="${product.imageAlt}" /></div><div class="detail-copy"><p class="eyebrow"><span></span> SEEDLYS NATURALS</p><h1>${product.name}</h1><p class="detail-lead">${product.description}</p><p class="detail-description">${product.detail}</p><div class="detail-selectors"><label>Choose pack size<select data-detail-size>${product.sizes.map((size) => `<option>${size}</option>`).join("")}</select></label><label>Number of packs<input type="number" min="1" max="99" value="1" inputmode="numeric" data-detail-quantity /></label></div><button class="button button-primary detail-add" type="button" data-add-to-cart="${product.id}">Add selection to basket <span aria-hidden="true">↗</span></button><p class="detail-price-note">Price will be confirmed with you on WhatsApp.</p><div class="detail-divider"></div><h2>Ingredients</h2><p class="detail-description">${product.ingredients}</p><div class="detail-divider"></div><h2>Why choose it</h2><ul class="idea-list">${product.benefits.map((idea) => `<li><span aria-hidden="true">✳</span>${idea}</li>`).join("")}</ul><div class="detail-divider"></div><h2>Ways to enjoy it</h2><ul class="idea-list">${product.ideas.map((idea) => `<li><span aria-hidden="true">✳</span>${idea}</li>`).join("")}</ul></div>`;
   }
 
   function openWhatsApp(message) {
@@ -166,10 +165,10 @@
     event.preventDefault();
     if (!cart.length) return;
     const form = new FormData(event.currentTarget);
-    const lines = ["Hello Seedlys Natural! I’d like to place an order enquiry:"];
+    const lines = ["Hello Seedlys Naturals! I’d like to place an order enquiry:"];
     cart.forEach((item) => {
       const product = products.find((entry) => entry.id === item.id);
-      if (product) lines.push(`• ${product.name} — quantity ${item.quantity}${typeof product.price === "number" ? ` — ${money.format(product.price * item.quantity)}` : ""}`);
+      if (product) lines.push(`• ${product.name} — ${item.size}, ${item.quantity} pack${item.quantity === 1 ? "" : "s"}`);
     });
     const total = calculateTotal();
     lines.push(`Name: ${form.get("name").trim()}`, `Phone: ${form.get("phone").trim()}`, `Address: ${form.get("address").trim()}`);
@@ -181,7 +180,7 @@
   function handleContactForm(event) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const message = `Hello Seedlys Natural!\nName: ${form.get("name").trim()}\nPhone: ${form.get("phone").trim()}\nMessage: ${form.get("message").trim()}`;
+    const message = `Hello Seedlys Naturals!\nName: ${form.get("name").trim()}\nPhone: ${form.get("phone").trim()}\nMessage: ${form.get("message").trim()}`;
     openWhatsApp(message);
   }
 
@@ -358,11 +357,19 @@
   function setUpClicks() {
     document.addEventListener("click", (event) => {
       const addButton = event.target.closest("[data-add-to-cart]");
-      if (addButton) addToCart(addButton.dataset.addToCart);
+      if (addButton) {
+        const id = addButton.dataset.addToCart;
+        const product = products.find((entry) => entry.id === id);
+        const card = addButton.closest(".product-card");
+        const size = card?.querySelector(`[data-size-for="${id}"]`)?.value || document.querySelector("[data-detail-size]")?.value || product?.sizes[0];
+        const quantityField = card?.querySelector(`[data-quantity-for="${id}"]`) || document.querySelector("[data-detail-quantity]");
+        const quantity = Math.max(1, Math.min(99, Number.parseInt(quantityField?.value || "1", 10) || 1));
+        addToCart(id, size, quantity);
+      }
       const quantityButton = event.target.closest("[data-cart-change]");
-      if (quantityButton) changeQuantity(quantityButton.dataset.id, Number(quantityButton.dataset.cartChange));
+      if (quantityButton) changeQuantity(quantityButton.dataset.id, Number(quantityButton.dataset.cartChange), quantityButton.dataset.size);
       const removeButton = event.target.closest("[data-cart-remove]");
-      if (removeButton) removeFromCart(removeButton.dataset.cartRemove);
+      if (removeButton) removeFromCart(removeButton.dataset.cartRemove, removeButton.dataset.size);
     });
   }
 

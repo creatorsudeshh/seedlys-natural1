@@ -59,5 +59,15 @@ window.SEEDLYS_PRODUCTS = [
     ingredients: "100% dehydrated pomegranate seeds.",
     benefits: ["Made with 100% dehydrated pomegranate seeds", "Naturally tangy taste", "Supports a versatile everyday pantry"],
     ideas: ["Enjoy as a snack", "Add to salads", "Mix into soups and curries"]
+  },
+  {
+    id: "7", slug: "bluevanna-tea", name: "Bluevanna Tea", category: "tea", categoryLabel: "TEA · HERBAL BLEND",
+    price: null, sizes: ["50 g"], image: "images/bluevanna-tea.jpg?v=1",
+    imageAlt: "Seedlys Naturals Bluevanna Tea jar beside a vivid blue cup and butterfly pea flowers",
+    description: "A butterfly pea flower herbal blend with warming spice notes for a vivid blue cup.",
+    detail: "A colourful herbal tea blend to enjoy as part of your everyday tea ritual.",
+    ingredients: "Butterfly pea flower herbal blend.",
+    benefits: ["Supports the immune system", "May support weight management", "Supports healthy sugar balance"],
+    ideas: ["Brew as a hot tea", "Enjoy chilled over ice", "Ask us on WhatsApp for preparation details"]
   }
 ];
